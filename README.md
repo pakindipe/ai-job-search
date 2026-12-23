@@ -161,6 +161,17 @@ Postings are treated as untrusted input (the workflow follows no instructions em
 
 `/reset` is also available, see [Starting over](#starting-over) below.
 
+### Deadline check
+
+`/apply` stores each posting's deadline in `job_search_tracker.csv`. To see which drafted applications are about to close without ever being sent, run:
+
+```
+python3 tools/deadline_watch.py            # next 7 days; change with --days N
+python3 tools/deadline_watch.py --json     # the same, for scripts
+```
+
+It lists what is closing, what has already passed, and which drafts have no usable deadline. It only reads the tracker. The exit code makes it usable from cron or another scheduler: `3` means at least one draft closes within the window, `0` means none does, and `1` means the tracker is missing or unreadable. A draft whose deadline has already passed is listed but does not raise `3`; mark it `withdrawn` with `/outcome` to clear it.
+
 ## File structure
 
 ```
@@ -221,6 +232,7 @@ ai-job-search/
 │   ├── check_framework_version.py     # CI check: framework_version bumped when skill files change
 │   ├── check_upstream_updates.py      # Preview which personalized files an upstream update touches
 │   ├── convert_salary_excel.py        # Convert salary Excel to JSON
+│   ├── deadline_watch.py              # List drafted applications whose deadline is close or past
 │   ├── lint_skills.py                 # CI lint for skills, commands, settings.json
 │   ├── robots_check.py                # Gate the browser-header retry against robots.txt
 │   ├── security_guards.py             # CI guards: permission allowlist, gitignore rules, manifests

@@ -15,6 +15,14 @@ per-file diff commands.
 
 ### Added
 
+- **Schedulable deadline check for drafted applications** (`tools/deadline_watch.py`,
+  `tests/test_deadline_watch.py`, `README.md`) - `/apply` records a `deadline` and
+  `/outcome` flags it, but only when run, so a draft nobody submitted could expire
+  unseen. The tool lists `drafted` rows closing within `--days` (default 7) and those
+  already past, reports missing and malformed deadlines separately, and never writes the
+  tracker. `--json` and exit code 3 (something closes within the window) let a scheduler
+  or notifier act on it.
+
 - **`documents/projects/` portfolio ingestion in `/setup` (Path A)** (`documents/README.md`,
   `.claude/commands/setup.md`, `.claude/commands/reset.md`, `tests/test_setup_command.py`) -
   onboards project writeups, case studies, and documentation (`.md`, `.txt`, `.pdf`)
